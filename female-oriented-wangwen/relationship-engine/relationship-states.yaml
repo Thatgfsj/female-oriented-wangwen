@@ -1,0 +1,115 @@
+# 关系图谱 — 角色关系状态机
+
+# ============== 关系阶段定义 ==============
+relationship_stages:
+  initial:
+    name: "初识期"
+    typical_behaviors: ["试探", "打量", "客气"]
+    push_distance: 70        # 推拉中的「推」占比
+    reader_emotion: "好奇"
+    duration_chapters: "1-5"
+
+  tension:
+    name: "拉扯期"
+    typical_behaviors: ["口不对心", "暗中关注", "吃醋不自知", "在意却否认"]
+    push_distance: 50
+    reader_emotion: "上头"
+    duration_chapters: "5-20"
+
+  sweet:
+    name: "甜蜜期"
+    typical_behaviors: ["主动靠近", "互相关心", "默认彼此", "逐渐依赖"]
+    push_distance: 25
+    reader_emotion: "满足"
+    duration_chapters: "5-15"
+
+  crisis:
+    name: "危机期"
+    typical_behaviors: ["误会爆发", "身份揭露", "分离", "信任破裂"]
+    push_distance: 80
+    reader_emotion: "揪心"
+    duration_chapters: "3-8"
+
+  deep:
+    name: "深度关系期"
+    typical_behaviors: ["信任重建", "真正理解", "互相支撑", "平淡真实"]
+    push_distance: 30
+    reader_emotion: "治愈"
+    duration_chapters: "开放"
+
+  separation:
+    name: "分离期（追妻火葬场）"
+    typical_behaviors: ["一方离开", "另一方后悔", "漫长追回", "重新追求"]
+    push_distance: 85
+    reader_emotion: "期待"
+    duration_chapters: "5-20"
+
+relationship_transitions:    # 阶段转换触发器
+  initial_to_tension:
+    trigger: "意外亲密接触 / 发现对方不简单 / 被迫共处"
+    required_trust: 15
+    tension_min: 50
+
+  tension_to_sweet:
+    trigger: "表白 / 一次深度对话 / 共同经历危机"
+    required_trust: 50
+    tension_min: 60
+    intimacy_min: 40
+
+  sweet_to_crisis:
+    trigger: "秘密暴露 / 外部阻力 / 第三方的离间"
+    misunderstanding_pile_min: 5
+    powered_by: "未揭露秘密"
+
+  crisis_to_separation:
+    trigger: "信任彻底崩塌 / 一方放弃 / 情节需要虐"
+    trust_max: 15
+
+  crisis_to_deep:
+    trigger: "危机中互相扶持 / 真相大白 / 重新选择"
+    trust_rebuild: "达到原信任度的120%"
+
+# ============== 推拉节奏模板 ==============
+push_pull_templates:
+  standard:
+    pattern: "推2章 → 拉1章 → 推1章 → 拉2章"
+    cycle_length: "6章"
+    example: "冷漠两章 → 无意中关心(拉) → 又误会(推) → 解释和好(拉两章)"
+
+  heavy_pull:
+    pattern: "推1章 → 拉3章 → 推1章 → 拉2章"
+    cycle_length: "7章"
+    example: "甜蜜期，一次小误会后迅速和好，糖分占主导"
+
+  heavy_push:
+    pattern: "推3章 → 拉1章 → 推2章 → 拉1章"
+    cycle_length: "7章"
+    example: "危机期或追妻期，男主被持续推开，偶尔有机会靠近"
+
+# ============== 关系张力库 ==============
+relationship_tension_triggers:
+  jealousy:
+    description: "第三方出现导致的吃醋"
+    push_effect: "男主主动 +5, 女主抗拒 -10 (口不对心)"
+    pull_effect: "男主主动 +15, 女主软化 +5"
+    cooldown_chapters: 3
+
+  misunderstanding:
+    description: "信息不对称导致的误会"
+    push_effect: "信任 -15, 张力 +20"
+    pull_effect: "信任 +20, 张力 -10, 亲密 +10"
+    cooldown_chapters: 5
+    note: "不要连续用，读者会疲劳"
+
+  external_pressure:
+    description: "家庭/社会/敌人的外部压力"
+    push_effect: "信任 -5, 张力 +15, 亲密 -5 (被迫疏远)"
+    pull_effect: "信任 +25, 亲密 +20 (共同面对后更近)"
+    cooldown_chapters: 8
+
+  intimacy_moment:
+    description: "自然发生的亲密时刻"
+    push_effect: "张力 -15, 亲密 +20, 信任 +10"
+    pull_effect: "甜蜜推进，关系阶段进步"
+    cooldown_chapters: 2
+    note: "不要过度使用巧合，让亲密有因果"

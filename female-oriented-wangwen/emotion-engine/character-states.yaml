@@ -1,0 +1,91 @@
+# 情绪记忆系统 — 角色状态模板
+# 每章生成前推演情绪，生成后更新状态
+
+# ============== 女主状态 ==============
+protagonist:
+  current_emotions:           # 当前情绪栈（可叠加，主情绪在前）
+    primary: "压抑"           # 表层情绪，对话/行动中显露
+    secondary: "防御"         # 底层情绪，独白/内心OS中显露
+    hidden: "心动"            # 隐藏情绪，角色不自知，但读者能猜到
+    intensity: 75             # 整体情绪强度 0-100
+
+  trauma_stack:               # 创伤积累（影响角色决策倾向）
+    - event: "被背叛"         # 具体创伤事件
+      severity: 85            # 影响程度
+      triggers: ["前任相关", "信任承诺", "深夜来电"]
+    - event: "当众羞辱"
+      severity: 60
+      triggers: ["人多的场合", "被注视"]
+
+  threshold:                  # 情绪阈值（超过触发特定行为）
+    anger_cap: 80             # 愤怒值≥80 → 进入爆发状态
+    breakdown_cap: 95         # 崩溃值≥95 → 进入崩溃状态，需要男主介入
+    shut_down_cap: 90         # 关闭值≥90 → 进入麻木/回避状态
+    sweetness_cap: 85         # 甜度值≥85 → 进入依赖状态
+    current_anger: 45         # 当前愤怒值
+    current_distress: 30      # 当前崩溃值
+    current_shutdown: 15      # 当前关闭值
+    current_sweetness: 55     # 当前甜度值
+
+  defense_mechanisms:         # 防御机制（角色遇到压力时的习惯反应）
+    primary: "嘲讽转移"       # 用毒舌转移情绪
+    secondary: "自我说服"     # 说服自己"不在意"
+    collapse: "沉默离开"      # 彻底崩溃时的行为
+
+  growth_trajectory:          # 成长弧光
+    arc_type: "从软弱到强大"  # 或：从天真到清醒 / 从逃避到面对
+    current_stage: "觉醒期"   # 觉醒期 → 反抗期 → 成长期 → 强大期 → 圆满期
+    stage_progress: 35        # 当前阶段进度 0-100
+
+# ============== 男主状态 ==============
+male_lead:
+  current_emotions:
+    primary: "克制"
+    secondary: "占有欲上升"
+    hidden: "不安"
+    intensity: 60
+
+  approach_mode:              # 追求模式
+    current: "暗中关注"       # 暗中关注 → 主动靠近 → 明确攻势 → 守护 → 退让(追妻)
+    progress: 25
+
+  vulnerability:               # 男主弱点（对女主有效时触发）
+    - "童年创伤"
+    - "身份秘密"
+    - "情感表达障碍"
+
+# ============== 关系状态 ==============
+relationship:
+  trust: 32                   # 信任度 0-100
+  tension: 78                 # 张力值 0-100（太高=想逃，太低=没感觉）
+  intimacy: 20                # 亲密值 0-100
+  power_balance: 40           # 权力平衡 0=女主弱势 50=平等 100=女主强势
+  misunderstanding_pile: 3    # 未解开误会计数（≥5触发危机）
+  unspoken_secrets:           # 未揭露的秘密
+    - "女主的真实身份"
+    - "男主接近她的真实原因"
+
+  current_stage: "试探期"     # 试探期 → 拉扯期 → 甜蜜期 → 危机期 → 深度关系期
+  stage_progress: 45
+
+  unconsummated_moments: []   # 未释放的情感张力场景列表
+  - type: "差点接吻被打断"
+    tension_left: 65          # 剩余张力
+    chapter_created: 3
+  - type: "话说一半被截断"
+    tension_left: 30
+
+  unresolved_conflict_items: []
+  - type: "身份欺骗"
+    severity: 80
+    who_knows: "男主"
+    who_discovers: "女主(即将)"
+
+# ============== 章节情绪推演指令 ==============
+# 生成新章节前，根据此状态推演：
+#
+# 1. 读取当前状态
+# 2. 选择目标推演（例：降低张力+提升亲密或提升张力制造冲突）
+# 3. 更新各情绪值和关系值
+# 4. 根据新状态限定文本的情绪基调
+# 5. 生成完成后写入实际变化
